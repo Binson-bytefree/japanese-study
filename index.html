@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f0e6">
+  <title>ことばの旅 · 初学者日语复习台</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extra.css">
+  <link rel="stylesheet" href="voice.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">こ</span><div><b>ことばの旅</b><small>我的日语学习地图</small></div></div>
+    <nav aria-label="主要导航">
+      <button class="nav active" data-view="home"><span>⌂</span>今天</button>
+      <button class="nav" data-view="journey"><span>⌘</span>课程地图</button>
+      <button class="nav" data-view="review"><span>↻</span>复习</button>
+      <button class="nav" data-view="kana"><span>あ</span>假名学习</button>
+      <button class="nav" data-view="vocab"><span>言</span>基础词汇</button>
+      <button class="nav" data-view="notes"><span>本</span>学习笔记</button>
+    </nav>
+    <div class="sidebar-foot"><div class="tiny-progress"><i id="sideProgress"></i></div><span><b id="sideKnown">0</b> 项已掌握</span></div>
+  </aside>
+
+  <main>
+    <header class="topbar"><button id="menuBtn" aria-label="打开菜单">☰</button><div><small id="eyebrow">2026 · 我的日语旅程</small><h1 id="pageTitle">今天学一点点</h1></div><div class="streak"><span>火</span><div><b id="streak">1</b><small>连续学习</small></div></div></header>
+
+    <section id="home" class="view active">
+      <article class="next-card">
+        <div class="next-copy"><span class="kicker">下一步 · 约 8 分钟</span><h2 id="nextTitle">初次见面</h2><p id="nextDesc">学习最常用的寒暄，并完成第一次自我介绍。</p><div class="lesson-meta"><span>新词 <b id="newWordCount">4</b></span><span>语法 <b>1</b></span><span>例句 <b>3</b></span></div><button class="primary" id="startLesson">开始学习 <span>→</span></button></div>
+        <div class="scene-art" aria-hidden="true"><div class="sun"></div><div class="mountain one"></div><div class="mountain two"></div><div class="gate"><i></i><i></i></div><span>香川</span></div>
+      </article>
+      <div class="home-grid">
+        <article class="daily-card"><div class="section-label"><span>今日计划</span><b id="dailyDone">0 / 3</b></div><div class="daily-row"><i class="status" id="learnDot"></i><div><b>学习一个小节</b><small>3～6 个新内容</small></div><span>5 分钟</span></div><div class="daily-row"><i class="status" id="reviewDot"></i><div><b>复习到期卡片</b><small id="dueLabel">暂无待复习</small></div><span>5 分钟</span></div><div class="daily-row"><i class="status" id="kanaDot"></i><div><b>片假名热身</b><small>一轮 5 题</small></div><span>3 分钟</span></div></article>
+        <article class="progress-card"><div class="section-label"><span>本周足迹</span><button class="text-btn" data-go="journey">查看地图</button></div><div class="week" id="week"></div><p class="gentle" id="gentleText">今天开始也完全来得及。</p></article>
+      </div>
+      <article class="tip"><span>中文母语提示</span><div><b>先把假名和声音连起来</b><p>罗马字只在最初提供帮助。看到「ありがとう」时，试着直接读出声音，不要先转成英文字母。</p></div></article>
+    </section>
+
+    <section id="journey" class="view">
+      <div class="section-intro"><div><span class="kicker">KAGAWA · 香川县</span><h2>沿着场景，一站一站学</h2><p>完成讲解后，内容才会进入复习。你不会突然遇到没学过的卡片。</p></div><div class="legend"><span><i class="done"></i>完成</span><span><i class="current"></i>当前</span><span><i></i>未开始</span></div></div>
+      <div class="map-shell"><div class="route" id="lessonRoute"></div></div>
+    </section>
+
+    <section id="lesson" class="view">
+      <button class="back text-btn" data-go="journey">← 返回课程地图</button>
+      <div class="lesson-head"><span class="kicker" id="lessonStep">第 1 站</span><h2 id="lessonTitle">初次见面</h2><p id="lessonIntro"></p><div class="stepper"><i class="active"></i><i></i><i></i><i></i></div></div>
+      <div id="lessonStage" class="lesson-stage"></div>
+    </section>
+
+    <section id="review" class="view">
+      <div class="section-intro"><div><span class="kicker">SMART REVIEW</span><h2>只复习学过的内容</h2><p>先回想，再查看答案。忘记不是失败，而是在告诉系统何时再见。</p></div><div class="due-badge"><b id="reviewDue">0</b><span>今日待复习</span></div></div>
+      <div id="reviewEmpty" class="empty-state"><span>✓</span><h3>今天已经复习完了</h3><p>先完成一个课程小节，新内容之后才会来到这里。</p><button class="secondary" data-go="journey">去课程地图</button></div>
+      <div id="reviewBox" class="review-box hidden"><div class="review-top"><span id="reviewTag">词汇</span><button id="speakReview" aria-label="播放日语">♪ 听发音</button></div><div class="review-prompt"><b id="reviewJP"></b><span id="reviewReading"></span></div><div id="reviewAnswer" class="review-answer hidden"></div><button id="showAnswer" class="primary">显示答案</button><div id="ratingBtns" class="rating hidden"><button data-score="1">忘了<small>稍后再见</small></button><button data-score="2">有点模糊<small>明天</small></button><button data-score="3">记得<small>3 天后</small></button><button data-score="4">很熟练<small>7 天后</small></button></div></div>
+    </section>
+
+    <section id="kana" class="view">
+      <div class="section-intro"><div><span class="kicker">KANA · かな</span><h2>平假名与片假名</h2><p>点击任意假名即可听发音。先熟悉清音，再学习浊音、半浊音和拗音。</p></div><div class="kana-level"><span>本轮正确</span><b id="kanaScore">0 / 0</b></div></div>
+      <div class="speech-settings"><div><span>日语声音</span><select id="voiceSelect"><option>正在寻找可用声音…</option></select></div><div><span>朗读速度</span><input id="speechRate" type="range" min="0.55" max="1" step="0.05" value="0.75"><b id="rateLabel">0.75×</b></div><button id="previewVoice">♪ 试听「こんにちは」</button><small id="voiceHint">会优先使用浏览器中的 Google 日语声音</small></div>
+      <div class="script-switch"><button class="script-btn active" data-script="both">对照</button><button class="script-btn" data-script="hira">平假名</button><button class="script-btn" data-script="kata">片假名</button></div>
+      <div id="kanaCharts" class="kana-charts"></div>
+      <div class="practice-title"><span class="kicker">PRACTICE</span><h3>假名练习</h3></div>
+      <div class="tabs"><button class="tab active" data-mode="basic">基础辨认</button><button class="tab" data-mode="similar">易混辨析</button><button class="tab" data-mode="words">真实词汇</button></div>
+      <div id="kanaQuiz" class="kana-quiz"></div>
+      <div class="kana-hint"><b>记忆提示</b><p id="kanaHint">片假名常用于外来语、外国人名和拟声词。不要用英语发音直接套读。</p></div>
+    </section>
+
+    <section id="vocab" class="view">
+      <div class="section-intro"><div><span class="kicker">EVERYDAY WORDS</span><h2>日常基础词汇</h2><p>按实际使用场景整理的高频入门词汇。点击扬声器即可听日语发音。</p></div><div class="note-stats"><b id="vocabCount">0</b><span>个常用词</span></div></div>
+      <div class="vocab-toolbar"><input id="vocabSearch" placeholder="搜索日语、读音、中文或英文"><div id="vocabCats" class="vocab-cats"></div></div>
+      <div id="vocabGrid" class="vocab-grid"></div>
+    </section>
+
+    <section id="notes" class="view">
+      <div class="section-intro"><div><span class="kicker">MY NOTEBOOK</span><h2>学过的内容，都在这里</h2><p>这里是查阅区，不承担学习顺序。未解锁内容会保持模糊。</p></div><div class="note-stats"><b id="unlockedCount">0</b><span>已解锁</span></div></div>
+      <div class="note-tools"><input id="search" placeholder="搜索日语、假名、中文或英文"><select id="noteFilter"><option value="all">全部类型</option><option value="word">词汇</option><option value="grammar">语法</option></select></div>
+      <div id="noteGrid" class="note-grid"></div>
+      <div class="data-actions"><span>学习记录仅保存在本机浏览器</span><button id="exportData">导出备份</button><label>导入备份<input id="importData" type="file" accept="application/json"></label><button id="resetData">清空记录</button></div>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
